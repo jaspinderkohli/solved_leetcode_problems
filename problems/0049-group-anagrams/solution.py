@@ -1,12 +1,25 @@
-class Solution:
-    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
+class Solution(object):
+    def groupAnagrams(self, strs):
+        """
+        :type strs: List[str]
+        :rtype: List[List[str]]
+        """
+        """
+            inp = ["east","seat","teas", "peas"]
+            op =  [["peas"], ["east","seat","teas"]]
+
+            ques what is anagram??
+
+            same count of words and length
+        
+        """
         dic = {}
-        for word in strs:
-            x = list(word)
-            x.sort()
-            x = ''.join(x)
-            if x not in dic:
-                dic[x] = [word]
+        for i,x in enumerate(strs):
+            sorted_word = "".join(sorted(x))
+            if sorted_word not in dic.keys():
+                dic[sorted_word] = [x]
             else:
-                dic[x].extend([word])
-        return dic.values()
+                dic[sorted_word].append(x) 
+
+        return [x for x in dic.values()]
+        
