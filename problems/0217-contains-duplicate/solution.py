@@ -1,8 +1,20 @@
-class Solution:
-    def containsDuplicate(self, nums: List[int]) -> bool:
+class Solution(object):
+    def containsDuplicate(self, nums):
         """
-            [1,2,3,1]
+        :type nums: List[int]
+        :rtype: bool
         """
-        distinct_nums = set(nums)
-        return len(nums) != len(distinct_nums)
-        
+        """
+        inp = [1,2,3,1]
+
+        wf = 
+
+
+        """
+        dic = {}
+        for x in nums:
+            if x not in dic:
+                dic[x] = 1
+            else:
+                return True
+        return False       
